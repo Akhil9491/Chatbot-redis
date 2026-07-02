@@ -1,0 +1,37 @@
+version: '3.9'
+
+services:
+
+  chatbot-app:
+    build: .
+    container_name: chatbot-fastapi
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - redis
+
+    volumes:
+      - .:/app
+
+  redis:
+    image: redis:7-alpine
+
+    container_name: chatbot-redis
+
+    ports:
+      - "6379:6379"
+
+  postgres:
+    image: postgres:15-alpine
+
+    container_name: chatbot-postgres
+
+    environment:
+      POSTGRES_USER: ctcengine
+      POSTGRES_PASSWORD: Qwerty12345
+      POSTGRES_DB: postgres
+
+    ports:
+      - "5432:5432"
